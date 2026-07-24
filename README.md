@@ -6,7 +6,7 @@
 
 ## Скачать
 
-**[⬇ Скачать Map-Tools-v7.5.zip](https://github.com/taanchess/map-tools/releases/latest)**
+**[⬇ Скачать Map-Tools-v7.5.zip](https://github.com/taanchess/map-tools/releases/latest](https://github.com/taanchess/map-tools/raw/main/Map-Tools-v7.5.zip)**
 
 Распакуй архив — внутри папка `map-extension`. Именно её нужно загрузить в Chrome.
 
