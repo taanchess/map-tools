@@ -1,0 +1,414 @@
+/* ─── THEMES ──────────────────────────────────────────── */
+#ria-map-panel {
+  --bg:       #0f0f0f;
+  --bg2:      #1a1a1a;
+  --bg3:      #252525;
+  --border:   #2a2a2a;
+  --text:     #e8e8e8;
+  --text2:    #aaa;
+  --text3:    #555;
+  --accent:   #d63a3a;
+  --blue:     #6ea8d6;
+  --green-bg: #0a1a0a;
+  --green-b:  #1a3a1a;
+  --green-c:  #4a9a4a;
+}
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+/* ─── POPUP ───────────────────────────────────────────── */
+#ria-map-panel {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 260px;
+  max-height: 85vh;
+  background: var(--bg);
+  color: var(--text);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: opacity 0.2s;
+}
+
+#ria-map-panel.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+}
+
+#ria-map-panel * { box-sizing: border-box; }
+
+/* ─── DRAG HANDLE (header) ────────────────────────────── */
+#ria-panel-header {
+  padding: 10px 14px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+#ria-panel-header:active { cursor: grabbing; }
+
+#ria-panel-header h1 {
+  margin: 0;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: #d63a3a;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+#ria-panel-close {
+  background: none;
+  border: none;
+  color: var(--text3);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 0 0 8px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+#ria-panel-close:hover { color: var(--text); }
+
+/* ─── SCROLLABLE BODY ─────────────────────────────────── */
+#ria-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+#ria-panel-body::-webkit-scrollbar { width: 4px; }
+#ria-panel-body::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+/* ─── URL SECTION ─────────────────────────────────────── */
+#ria-url-section {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+#ria-url-section label {
+  display: block;
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+#ria-url-input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 6px 8px;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  outline: none;
+}
+#ria-url-input:focus { border-color: #d63a3a; }
+
+.ria-url-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+}
+.ria-url-actions button {
+  flex: 1;
+  padding: 5px;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text2);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ria-url-actions button:hover { background: var(--bg3); color: var(--text); }
+.ria-url-actions button.primary { background: #d63a3a; border-color: #d63a3a; color: var(--text); }
+.ria-url-actions button.primary:hover { background: #e04444; }
+
+/* ─── SECTIONS ────────────────────────────────────────── */
+.ria-section {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ria-section-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text3);
+  font-family: 'IBM Plex Mono', monospace;
+  margin: 0 0 8px;
+}
+
+/* ─── SHOW ALL BUTTONS ────────────────────────────────── */
+.ria-show-all-btn {
+  width: 100%;
+  padding: 7px 8px;
+  background: #0a1a0a;
+  border: 1px solid #1a3a1a;
+  border-radius: 4px;
+  color: #4a9a4a;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 5px;
+  text-align: left;
+}
+.ria-show-all-btn:last-child { margin-bottom: 0; }
+.ria-show-all-btn:hover { background: #0a2a0a; color: #6aba6a; }
+
+/* ─── MARKER NAME ─────────────────────────────────────── */
+.ria-marker-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ria-no-selection {
+  font-size: 11px;
+  color: var(--text3);
+  font-style: italic;
+  text-align: center;
+  padding: 4px 0;
+}
+
+/* ─── POSITION BUTTONS ────────────────────────────────── */
+.ria-nudge-label {
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 5px;
+}
+
+.ria-pos-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.ria-pos-btn {
+  padding: 5px 3px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text2);
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.ria-pos-btn:hover { background: var(--bg3); color: var(--text); }
+.ria-pos-btn.active { background: #1a2535; border-color: #3a6ea0; color: #6ea8d6; }
+
+/* ─── NUDGE CROSS ─────────────────────────────────────── */
+.ria-nudge-cross {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3px;
+  width: 108px;
+  margin: 0 auto;
+}
+
+.ria-nudge-btn {
+  padding: 6px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.12s;
+  text-align: center;
+  line-height: 1;
+}
+.ria-nudge-btn:hover { background: #2a2a2a; color: var(--text); }
+.ria-nudge-btn:active { transform: scale(0.88); }
+
+.ria-nudge-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--text3);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.ria-nudge-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  justify-content: center;
+}
+.ria-nudge-step label, .ria-nudge-step span {
+  font-size: 10px;
+  color: var(--text3);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.ria-nudge-step input {
+  width: 44px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 3px 6px;
+  font-size: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  outline: none;
+  text-align: center;
+}
+
+/* ─── MARKER ACTIONS ──────────────────────────────────── */
+.ria-marker-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.ria-action-btn {
+  width: 100%;
+  padding: 7px 8px;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid;
+  text-align: left;
+}
+/* Скрыть надпись — янтарный */
+.ria-action-btn.hide { background: #1a1500; border-color: #3a3000; color: #c8a020; }
+.ria-action-btn.hide:hover { background: #252000; color: #e8c030; }
+/* Показать надпись — зелёный */
+.ria-action-btn.show-label { background: #0a1a0a; border-color: #1a3a1a; color: #4a9a4a; }
+.ria-action-btn.show-label:hover { background: #0a2a0a; color: #6aba6a; }
+/* Скрыть точку — красный */
+.ria-action-btn.hide-marker { background: #1a0a0a; border-color: #3a1a1a; color: #c04040; }
+.ria-action-btn.hide-marker:hover { background: #2a0a0a; color: #e05050; }
+
+/* ─── STATUS ──────────────────────────────────────────── */
+#ria-status-bar {
+  padding: 6px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text3);
+  flex-shrink: 0;
+  min-height: 24px;
+}
+#ria-status-bar.ok { color: #4a9a4a; }
+#ria-status-bar.error { color: #d63a3a; }
+#ria-status-bar.info { color: #6ea8d6; }
+
+/* ─── BUBBLE ──────────────────────────────────────────── */
+#ria-bubble {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 40px;
+  height: 40px;
+  background: #d63a3a;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 99999;
+  box-shadow: 0 4px 16px rgba(214,58,58,0.5);
+  transition: transform 0.15s, box-shadow 0.15s;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  user-select: none;
+}
+#ria-bubble.visible { display: flex; }
+#ria-bubble:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(214,58,58,0.7); }
+#ria-bubble:active { transform: scale(0.95); }
+
+/* Show hidden markers button */
+#ria-btn-show-hidden {
+  background: #1a1a1a;
+  border-color: #2a2a2a;
+  color: #888;
+}
+#ria-btn-show-hidden:hover {
+  background: #252525;
+  color: #aaa;
+}
+
+/* ─── MARKER NAME LARGE ───────────────────────────────── */
+#ria-marker-name-large {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 4px 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.3px;
+}
+
+/* Disabled state when no marker selected */
+.ria-disabled .ria-pos-btn,
+.ria-disabled .ria-nudge-btn,
+.ria-disabled .ria-action-btn,
+.ria-disabled #ria-step-inp {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.ria-disabled .ria-nudge-center {
+  opacity: 0.3;
+}
+
+
+/* Multi-select marker outline */
+.ria-marker-multi-selected {
+  outline: 2px solid #e8a020 !important;
+  outline-offset: 3px !important;
+}
+
+/* Multi select name display */
+#ria-marker-name-large.multi {
+  color: #e8a020;
+}
+
+/* Force show button — синий акцент */
+.ria-action-btn.force-show {
+  background: #0a1525;
+  border-color: #1a3a6a;
+  color: #5a9adc;
+}
+.ria-action-btn.force-show:hover {
+  background: #0a2035;
+  color: #7abaf0;
+}
